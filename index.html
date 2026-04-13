@@ -1,0 +1,542 @@
+<html lang="zh-TW"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iRent 線上客服專員 - 徵才中</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Noto+Sans+TC:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary-blue: #003d82;
+            --primary-red: #e60012;
+            --light-blue: #0066cc;
+            --bg-light: #f8f9fa;
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #002856 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .map-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .map-line {
+            position: absolute;
+            background: white;
+            transform-origin: left center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-red);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(230, 0, 18, 0.4);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(230, 0, 18, 0.6);
+        }
+
+        .content-section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .card-item:last-child {
+            border-bottom: none;
+        }
+
+        .card-item strong {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .salary-card {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #c40010 100%);
+            color: white;
+        }
+
+        .salary-card .card-title {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        .salary-card .card-item {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .salary-amount {
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 20px 0;
+            letter-spacing: 2px;
+        }
+
+        .image-container {
+            margin: 40px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .footer-cta {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #002856 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .footer-cta-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .footer-cta-subtext {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .kuse-branding {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .kuse-branding:hover {
+            color: white;
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .kuse-branding:hover svg {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .salary-amount {
+                font-size: 1.6rem;
+            }
+
+            .footer-cta-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style><style id="kgp-selected-style">
+  [data-kgp-selected]::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 4px;
+    outline: 3px solid #FF6B35 !important;
+    box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.3), 0 0 10px rgba(255, 107, 53, 0.4) !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+  [data-kgp-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-kgp-selected],
+  img[data-kgp-hover-selected],
+  [data-kgp-hover-selected],
+  [item-kgp-click-selected],
+  [item-kgp-selected] {
+    border: 3px solid #FF6B35 !important;
+    box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.3), 0 0 15px rgba(255, 107, 53, 0.5) !important;
+    border-radius: 4px;
+  }
+
+  [data-kgp-hover-selected]::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 2px;
+    border-radius: 4px;
+    outline: 2px solid #FFA366 !important;
+    box-shadow: 0 0 0 1px rgba(255, 163, 102, 0.3), 0 0 8px rgba(255, 163, 102, 0.4) !important;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  [data-kgp-hover-selected] {
+    position: relative;
+    outline: none;
+  }
+</style></head>
+<body>
+    <div class="hero-section">
+        <div class="map-background" id="mapBackground"><div class="map-line" style="width: 271.956px; height: 2.3718px; left: 50.0277%; top: 67.0244%; transform: rotate(336.357deg);"></div><div class="map-line" style="width: 359.763px; height: 2.0227px; left: 60.1113%; top: 21.9462%; transform: rotate(5.82269deg);"></div><div class="map-line" style="width: 372.786px; height: 2.00948px; left: 44.6336%; top: 81.1326%; transform: rotate(264.113deg);"></div><div class="map-line" style="width: 264.358px; height: 1.81935px; left: 35.4699%; top: 95.408%; transform: rotate(87.519deg);"></div><div class="map-line" style="width: 307.476px; height: 2.71019px; left: 1.08255%; top: 86.4371%; transform: rotate(49.2924deg);"></div><div class="map-line" style="width: 230.805px; height: 2.53034px; left: 27.9571%; top: 61.2943%; transform: rotate(216.797deg);"></div><div class="map-line" style="width: 136.039px; height: 2.9573px; left: 57.5307%; top: 9.84864%; transform: rotate(250.004deg);"></div><div class="map-line" style="width: 267.256px; height: 2.89139px; left: 49.1808%; top: 37.5104%; transform: rotate(24.5456deg);"></div><div class="map-line" style="width: 118.143px; height: 1.98357px; left: 8.90742%; top: 51.6934%; transform: rotate(59.0612deg);"></div><div class="map-line" style="width: 259.579px; height: 2.53625px; left: 92.9677%; top: 1.13822%; transform: rotate(33.631deg);"></div><div class="map-line" style="width: 189.119px; height: 1.9959px; left: 48.6751%; top: 57.5144%; transform: rotate(204.655deg);"></div><div class="map-line" style="width: 114.883px; height: 1.85021px; left: 44.1568%; top: 19.0845%; transform: rotate(265.465deg);"></div><div class="map-line" style="width: 137.311px; height: 2.10997px; left: 20.8401%; top: 58.2272%; transform: rotate(201.944deg);"></div><div class="map-line" style="width: 270.657px; height: 1.0362px; left: 56.1081%; top: 48.7768%; transform: rotate(217.335deg);"></div><div class="map-line" style="width: 338.484px; height: 2.30923px; left: 93.4229%; top: 73.7607%; transform: rotate(227.75deg);"></div><div class="map-line" style="width: 149.819px; height: 2.08811px; left: 58.0928%; top: 53.0503%; transform: rotate(294.445deg);"></div><div class="map-line" style="width: 397.753px; height: 2.44849px; left: 5.42917%; top: 30.564%; transform: rotate(30.377deg);"></div><div class="map-line" style="width: 126.237px; height: 2.59429px; left: 10.5234%; top: 42.5887%; transform: rotate(177.741deg);"></div><div class="map-line" style="width: 198.981px; height: 1.04159px; left: 50.7831%; top: 56.3112%; transform: rotate(174.442deg);"></div><div class="map-line" style="width: 238.436px; height: 1.07631px; left: 12.0309%; top: 25.7866%; transform: rotate(271.097deg);"></div><div class="map-line" style="width: 307.678px; height: 1.43432px; left: 26.4378%; top: 53.4747%; transform: rotate(339.925deg);"></div><div class="map-line" style="width: 217.408px; height: 2.72922px; left: 65.4085%; top: 47.6175%; transform: rotate(85.6738deg);"></div><div class="map-line" style="width: 206.129px; height: 2.49031px; left: 65.5689%; top: 49.2744%; transform: rotate(89.7123deg);"></div><div class="map-line" style="width: 209.57px; height: 2.44926px; left: 60.3014%; top: 15.2084%; transform: rotate(284.26deg);"></div><div class="map-line" style="width: 297.882px; height: 1.56314px; left: 63.3379%; top: 90.3737%; transform: rotate(346.359deg);"></div><div class="map-line" style="width: 288.964px; height: 1.55124px; left: 8.76053%; top: 22.3119%; transform: rotate(40.145deg);"></div><div class="map-line" style="width: 275.487px; height: 1.40098px; left: 91.4791%; top: 56.9356%; transform: rotate(320.256deg);"></div><div class="map-line" style="width: 298.013px; height: 1.27945px; left: 43.5965%; top: 29.3506%; transform: rotate(79.0122deg);"></div><div class="map-line" style="width: 187.759px; height: 2.32052px; left: 51.7755%; top: 48.0843%; transform: rotate(78.2706deg);"></div><div class="map-line" style="width: 180.315px; height: 2.94566px; left: 66.7676%; top: 90.3732%; transform: rotate(165.354deg);"></div></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title" style="outline: none;">　徵的在找你！！</h1>
+            <h2 class="hero-subtitle">iRent 線上客服專員</h2>
+            <p class="hero-description">讓你在家也能輕鬆上工</p>
+            <a href="https://lin.ee/5VVZ0B9" class="cta-button" target="_blank" rel="noopener noreferrer">
+                ▸ ◂ 立即加入計畫 ▸ ◂
+            </a>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div class="image-container" style="opacity: 1; transform: translateY(0px); transition: 0.8s ease-out;">
+            <img src="https://api.kuse.ai/api/folder/v1/file/53a736b8bb9ed5609b599b40ad6dc8fad45334595efe6cc726aee0a5ca482255_3130806.jpg" alt="iRent 愛的就是你 - iRent客服擴大徵才" style="">
+        </div>
+
+        <div class="intro-text" style="opacity: 1; transform: translateY(0px); transition: 0.8s ease-out;">
+            我們正在尋找邏輯清晰、應對敏捷的你。擁有完整的 SOP 流程引導，即使是遠端作業，也能讓你快速上手，成為數位出行最可靠的後援。
+        </div>
+
+        <div class="card" style="opacity: 1; transform: translateY(0px); transition: 0.8s ease-out;">
+            <h3 class="card-title">🌟 職位特色 ✦</h3>
+            <div class="card-item">
+                <strong>居家上工</strong> ｜ 全線上遠端模式，免去通勤奔波，在家即刻上工 💻
+            </div>
+            <div class="card-item">
+                <strong>微型時數</strong> ｜ 彈性排班時段自選，用最高效的方式創造額外收入 💰
+            </div>
+            <div class="card-item">
+                <strong>完整培訓</strong> ｜ 具備專業 SOP 流程教學，讓你處理任務不慌亂 📚
+            </div>
+        </div>
+
+        <div class="image-container" style="opacity: 1; transform: translateY(0px); transition: 0.8s ease-out;">
+            <img src="https://api.kuse.ai/api/folder/v1/file/0ddcec47b8ccf3b5aca6d8bc2cf0a43b1cb04f8bc5e8cc945e0afeaf4311394d_3129566.jpg" alt="iRent 線上客服專員招募">
+        </div>
+
+        <div class="card" style="opacity: 0; transform: translateY(30px); transition: 0.8s ease-out;">
+            <h3 class="card-title">📝 任務大綱 ✦</h3>
+            <div class="card-item">
+                <strong>回覆客戶諮詢</strong> ｜ 即時解答官網與其他疑難雜症，優化租車體驗
+            </div>
+            <div class="card-item">
+                <strong>事故救援對接</strong> ｜ 依循流程引導，協助客戶冷靜處理突發狀況 📦
+            </div>
+            <div class="card-item">
+                <strong>租車事件處理</strong> ｜ 協助還車確認、費率異動或車況回報等事務 ✧
+            </div>
+        </div>
+
+        <div class="card" style="opacity: 0; transform: translateY(30px); transition: 0.8s ease-out;">
+            <h3 class="card-title">⏰ 工作時間 ✦</h3>
+            <div class="card-item">
+                週一至週日皆可彈性排班，讓你自選時數！！
+            </div>
+            <div class="card-item">
+                不讓工作綁架生活，徹底落實生活平衡
+            </div>
+        </div>
+
+        <div class="card salary-card" style="opacity: 0; transform: translateY(30px); transition: 0.8s ease-out;">
+            <h3 class="card-title">💰 薪資待遇 ✦</h3>
+            <div class="salary-amount">NT$ 255 – 320</div>
+            <div class="card-item">
+                效率時薪，讓你的每一分鐘都有價值
+            </div>
+            <div class="card-item">
+                <strong>給力獎勵</strong> ｜ 享有全勤獎金及處理好評獎勵等等福利獎金 ✔️
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-cta">
+        <div class="footer-cta-text">用最高效的節奏，開啟你的數位斜槓人生 ✧</div>
+        <a href="https://lin.ee/5VVZ0B9" class="cta-button" target="_blank" rel="noopener noreferrer">
+            ▸ ◂ 立即加入計畫 ▸ ◂
+        </a>
+        <div class="footer-cta-subtext">用你的細膩與邏輯，開啟這段科技對話</div>
+        
+        <div class="kuse-branding" onclick="window.open('https://kuse.ai', '_blank')" style="">
+            <span>made with</span>
+            <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"></path><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"></path></svg>
+        </div>
+    </div>
+
+    <script>
+        function createMapBackground() {
+            const container = document.getElementById(`mapBackground`);
+            const lines = 30;
+            
+            for (let i = 0; i < lines; i++) {
+                const line = document.createElement(`div`);
+                line.className = `map-line`;
+                
+                const length = Math.random() * 300 + 100;
+                const angle = Math.random() * 360;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const width = Math.random() * 2 + 1;
+                
+                line.style.width = `${length}px`;
+                line.style.height = `${width}px`;
+                line.style.left = `${left}%`;
+                line.style.top = `${top}%`;
+                line.style.transform = `rotate(${angle}deg)`;
+                
+                container.appendChild(line);
+            }
+        }
+
+        createMapBackground();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = `1`;
+                    entry.target.style.transform = `translateY(0)`;
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll(`.card, .intro-text, .image-container`).forEach(el => {
+            el.style.opacity = `0`;
+            el.style.transform = `translateY(30px)`;
+            el.style.transition = `all 0.8s ease-out`;
+            observer.observe(el);
+        });
+
+        document.querySelectorAll(`.cta-button`).forEach(button => {
+            button.addEventListener(`click`, function(e) {
+                const ripple = document.createElement(`span`);
+                ripple.style.position = `absolute`;
+                ripple.style.borderRadius = `50%`;
+                ripple.style.background = `rgba(255, 255, 255, 0.6)`;
+                ripple.style.width = `20px`;
+                ripple.style.height = `20px`;
+                ripple.style.left = `${e.offsetX}px`;
+                ripple.style.top = `${e.offsetY}px`;
+                ripple.style.transform = `translate(-50%, -50%) scale(0)`;
+                ripple.style.animation = `ripple 0.6s ease-out`;
+                ripple.style.pointerEvents = `none`;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+
+</body></html>
